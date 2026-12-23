@@ -14,6 +14,9 @@ const lawyerRoutes = ['/dashboard'];
 const clientRoutes = ['/portal'];
 
 export async function middleware(request: NextRequest) {
+  let response = NextResponse.next({
+    request: { headers: request.headers },
+  })
   const { pathname } = request.nextUrl;
 
   // Allow public routes
@@ -31,11 +34,9 @@ export async function middleware(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          request.cookies.getAll().forEach((cookie) => {
-            if (!cookiesToSet.some((c) => c.name === cookie.name)) {
-              request.cookies.delete(cookie.name);
-            }
-          });
+          cookiesToSet.forEach(({ name, value, options }) => request.cookies.set(name, value))
+          response = NextResponse.next({ request })
+          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
         },
       },
     }

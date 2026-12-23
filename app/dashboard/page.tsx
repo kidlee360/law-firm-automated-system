@@ -1,10 +1,14 @@
+"use client";
+
 import { getAttorneyDashboardData } from '@/lib/supabase/queries';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Scale, Clock, AlertCircle, FileText } from "lucide-react";
+import { useRouter } from 'next/navigation';
 
 export default async function AttorneyDashboard() {
   const cases = await getAttorneyDashboardData();
+  const router = useRouter();
 
   return (
     <div className="p-8 max-w-7xl mx-auto space-y-8">
@@ -13,7 +17,9 @@ export default async function AttorneyDashboard() {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Case Management</h1>
           <p className="text-slate-500">New York Matrimonial Division</p>
         </div>
-        <button className="bg-slate-900 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-800 transition-colors">
+        <button className="bg-slate-900 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-800 transition-colors"
+          onClick={() => router.push('/dashboard/newCase')}
+        >
           + New Divorce Case
         </button>
       </header>

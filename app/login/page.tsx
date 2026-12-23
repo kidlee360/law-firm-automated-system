@@ -2,9 +2,15 @@
 import { Auth } from '@supabase/auth-ui-react';
 import { ThemeSupa } from '@supabase/auth-ui-shared';
 import { createClient } from '@/utils/supabase/client';
+import { useEffect, useState } from 'react';
 
 export default function LoginPage() {
   const supabase = createClient();
+  const [redirectTo, setRedirectTo] = useState<string>('/auth/callback');
+
+  useEffect(() => {
+    setRedirectTo(`${window.location.origin}/auth/callback`);
+  }, []);
 
   return (
     <div className="flex h-screen items-center justify-center bg-slate-50">
@@ -18,7 +24,7 @@ export default function LoginPage() {
           supabaseClient={supabase}
           appearance={{ theme: ThemeSupa }}
           providers={['google']}
-          redirectTo={`${window.location.origin}/auth/callback`}
+          redirectTo={redirectTo}
         />
       </div>
     </div>

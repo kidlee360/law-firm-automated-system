@@ -1,5 +1,7 @@
 // lib/supabase/queries.ts
-import { createClient } from '@/utils/supabase/server'; // Note: Use server client for data fetching
+"use server";
+
+import { createClient } from '@/utils/supabase/server';
 import { cookies } from 'next/headers';
 
 export async function performConflictCheck(name: string) {

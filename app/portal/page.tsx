@@ -1,3 +1,5 @@
+"use client";
+
 import { AssetTracker } from "@/app/components/intake/AssetTracker";
 import { toast } from "sonner";
 
